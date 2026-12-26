@@ -31,7 +31,6 @@ const AllUser: React.FC = () => {
                 setIsLoading(true);
                 const response = await API_URL.get('/admin/users');
                 setUsers(response.data);
-                console.log(response);
 
                 setIsLoading(false);
             } catch (e) {

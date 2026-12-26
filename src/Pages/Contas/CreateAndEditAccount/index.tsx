@@ -30,7 +30,6 @@ const CreateAndEditAccount: React.FC = () => {
                 setIsLoading(true);
                 //pesquisar um usuario
                 const { data } = await axios.get(`/contas/${id}`);
-                console.log(data);
                 setDonoConta(data.dono_conta);
                 setLoginConta(data.login_conta);
                 setSenhaConta(data.senha_conta);
