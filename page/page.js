@@ -39,7 +39,8 @@ function flyToTray(button, what) {
     document.body.append(tag);
 
     const start = tag.getBoundingClientRect();
-    const target = `translate(${to.left - start.left}px, ${to.top - start.top}px)`;
+    const padding = parseFloat(getComputedStyle(tag).paddingLeft) + tag.clientLeft;
+    const target = `translate(${to.left - start.left - padding}px, ${to.top + to.height / 2 - start.top - start.height / 2}px)`;
     const flight = tag.animate([{ transform: 'none' }, { transform: target, opacity: 1, offset: 0.85 }, { transform: target, opacity: 0 }], { duration: 320, easing });
     flight.onfinish = () => {
         tag.remove();
@@ -89,6 +90,8 @@ function checkPaste() {
     else if (isMatch) pasteResult.textContent = 'É o mesmo valor que saiu do botão.';
     else if (lastCopied === null) pasteResult.textContent = 'Nada foi copiado aqui ainda. Use um dos botões da lista.';
     else pasteResult.textContent = 'Não é o último valor copiado nesta página.';
+
+    pasteResult.scrollIntoView({ block: 'nearest' });
 }
 
 function followSteps() {

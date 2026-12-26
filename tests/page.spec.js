@@ -29,6 +29,7 @@ for (const width of widths) {
     test(`${width}px: imagens, links e largura`, async ({ page, browserName }) => {
         await page.setViewportSize({ width, height: heights[width] });
         await page.goto('');
+        await page.screenshot({ path: `shots/page/${browserName}-${width}-carregando.png` });
         await page.waitForTimeout(1500);
         await page.screenshot({ path: `shots/page/${browserName}-${width}-abertura.png` });
         await loadImages(page);
@@ -40,6 +41,7 @@ for (const width of widths) {
             else expect((await page.request.get(href)).status(), href).toBe(200);
         }
 
+        await page.waitForTimeout(400);
         const sizes = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
         expect(sizes[0]).toBeLessThanOrEqual(sizes[1]);
         await page.screenshot({ path: `shots/page/${browserName}-${width}.png`, fullPage: true });
@@ -69,13 +71,15 @@ test('copiar muda o botão, a bandeja e a conferência', async ({ page, browserN
     await expect(page.locator('#paste-result')).toHaveText('É o mesmo valor que saiu do botão.');
     await page.waitForTimeout(600);
     await page.screenshot({ path: `shots/page/${browserName}-colado.png` });
+    const [result, tray] = await Promise.all([page.locator('#paste-result').boundingBox(), page.locator('#tray').boundingBox()]);
+    expect(result.y + result.height).toBeLessThanOrEqual(tray.y);
 
     await page.locator('#tray-close').click();
     await expect(page.locator('#tray')).toBeHidden();
 });
 
-test('no celular, copiar cabe na tela', async ({ page, browserName }) => {
-    await page.setViewportSize({ width: 375, height: 812 });
+for (const width of [320, 375]) test(`${width}px: copiar cabe na tela`, async ({ page, browserName }) => {
+    await page.setViewportSize({ width, height: 700 });
     await page.goto('');
     const button = page.locator('[data-copy="senha-de-exemplo-2"]');
     await button.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -83,7 +87,7 @@ test('no celular, copiar cabe na tela', async ({ page, browserName }) => {
     await expect(page.locator('#tray')).toHaveClass(/is-full/);
     await expect(page.locator('#tray')).toContainText('senha de Tucano77');
     await page.waitForTimeout(400);
-    await page.screenshot({ path: `shots/page/${browserName}-375-copiado.png` });
+    await page.screenshot({ path: `shots/page/${browserName}-${width}-copiado.png` });
     expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
     expect(await page.locator('#tray p').evaluate((element) => element.scrollHeight <= element.parentElement.clientHeight)).toBe(true);
 });
