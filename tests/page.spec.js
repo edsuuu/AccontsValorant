@@ -45,6 +45,7 @@ for (const width of widths) {
         expect(sizes[0]).toBeLessThanOrEqual(sizes[1]);
         await page.screenshot({ path: `shots/page/${browserName}-${width}.png`, fullPage: true });
         await page.locator('.check figure').screenshot({ path: `shots/page/${browserName}-${width}-app.png` });
+        await expect(page.locator('#rodar pre')).toHaveText(['git clone https://github.com/edsuuu/AccontsValorant.git', 'cd AccontsValorant', 'npm install', 'cp .env.example .env', 'npm run dev']);
         await page.locator('#rodar').screenshot({ path: `shots/page/${browserName}-${width}-rodar.png` });
     });
 }
