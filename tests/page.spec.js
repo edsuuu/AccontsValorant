@@ -29,7 +29,6 @@ for (const width of widths) {
     test(`${width}px: imagens, links e largura`, async ({ page, browserName }) => {
         await page.setViewportSize({ width, height: heights[width] });
         await page.goto('');
-        await page.screenshot({ path: `shots/page/${browserName}-${width}-carregando.png` });
         await page.waitForTimeout(1500);
         await page.screenshot({ path: `shots/page/${browserName}-${width}-abertura.png` });
         await loadImages(page);
@@ -41,12 +40,26 @@ for (const width of widths) {
             else expect((await page.request.get(href)).status(), href).toBe(200);
         }
 
-        await page.waitForTimeout(400);
+        await page.emulateMedia({ reducedMotion: 'reduce' });
         const sizes = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
         expect(sizes[0]).toBeLessThanOrEqual(sizes[1]);
         await page.screenshot({ path: `shots/page/${browserName}-${width}.png`, fullPage: true });
     });
 }
+
+test('a abertura vai de Carregando para a lista', async ({ page, browserName }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.route('**/media/contas.png', async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        await route.continue();
+    });
+    await page.goto('', { waitUntil: 'domcontentloaded' });
+    const loading = page.locator('.shot-loading');
+    await expect(loading).toHaveCSS('opacity', '1');
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: `shots/page/${browserName}-carregando.png` });
+    await expect(loading).toBeHidden();
+});
 
 test('copiar muda o botão, a bandeja e a conferência', async ({ page, browserName }) => {
     await page.setViewportSize({ width: 1440, height: 900 });

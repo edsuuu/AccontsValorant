@@ -236,6 +236,7 @@ section,
 .js .is-loading .shot-loading {
     visibility: visible;
     opacity: 1;
+    transition: none;
 }
 
 /* Demonstração */
@@ -663,7 +664,7 @@ html:not(.tray-open) .tray {
         border-right: 0;
         border-radius: 6px 0 0 6px;
         opacity: 0;
-        transition: opacity 200ms;
+        transition: opacity 0s 200ms;
     }
 
     .js .steps {
@@ -672,6 +673,11 @@ html:not(.tray-open) .tray {
 
     .js .step.is-on > * {
         opacity: 1;
+    }
+
+    .js .step.is-on > img {
+        z-index: 1;
+        transition: opacity 200ms;
     }
 }
 
