@@ -109,7 +109,6 @@ for (const button of document.querySelectorAll('[data-copy]')) button.addEventLi
 document.querySelector('#tray-close').addEventListener('click', () => root.classList.remove('tray-open'));
 paste.addEventListener('input', checkPaste);
 
-root.classList.add('tray-open');
 followSteps();
 if (!reducedMotion.matches) {
     riseTitle();

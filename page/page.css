@@ -468,7 +468,11 @@ section,
 }
 
 html:not(.tray-open) .tray {
-    display: none;
+    transform: translateY(100%);
+}
+
+html:not(.tray-open) .tray button {
+    visibility: hidden;
 }
 
 .tray > :not(.tray-fill) {
@@ -546,10 +550,28 @@ html:not(.tray-open) .tray {
         object-position: center;
     }
 
+    /* No celular, dois recortes do mesmo print: o aviso (804x128) e o cartão de Neblina (694 de largura) */
+    .check figure {
+        min-width: 0;
+        overflow: clip;
+    }
+
+    .check figure::before {
+        display: block;
+        margin-bottom: 0.75rem;
+        aspect-ratio: 804 / 128;
+        border-radius: 6px;
+        background: url(media/contas-copiado.png) 97.2% 10.2% / 278.6% auto;
+        content: '';
+    }
+
     .check img {
-        aspect-ratio: 1.2;
+        width: 322.8%;
+        margin-left: -11.5%;
+        aspect-ratio: 2240 / 640;
+        border: 0;
         object-fit: cover;
-        object-position: right;
+        object-position: 0 76.3%;
     }
 }
 
@@ -634,8 +656,8 @@ html:not(.tray-open) .tray {
 
     .run-more {
         grid-column: 1 / -1;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        column-gap: clamp(1.5rem, 3vw, 3rem);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem clamp(2rem, 5vw, 5rem);
         padding-top: 2rem;
     }
 

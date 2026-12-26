@@ -44,6 +44,8 @@ for (const width of widths) {
         const sizes = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
         expect(sizes[0]).toBeLessThanOrEqual(sizes[1]);
         await page.screenshot({ path: `shots/page/${browserName}-${width}.png`, fullPage: true });
+        await page.locator('.check figure').screenshot({ path: `shots/page/${browserName}-${width}-app.png` });
+        await page.locator('#rodar').screenshot({ path: `shots/page/${browserName}-${width}-rodar.png` });
     });
 }
 
@@ -65,9 +67,11 @@ test('copiar muda o botão, a bandeja e a conferência', async ({ page, browserN
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('');
     const button = page.locator('[data-copy="neblina.ficticia"]');
-    await expect(page.locator('#tray')).toContainText('Área de transferência: nada copiado ainda');
+    await expect(page.locator('#tray')).not.toBeInViewport();
+    await expect(page.locator('#tray-close')).toBeHidden();
     await page.locator('.accounts').evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await button.click();
+    await expect(page.locator('#tray')).toBeInViewport({ ratio: 1 });
     await expect(page.locator('#tray')).toContainText('Área de transferência: login de Neblina');
     await expect(button).toContainText('copiado');
     await page.waitForTimeout(150);
@@ -88,7 +92,7 @@ test('copiar muda o botão, a bandeja e a conferência', async ({ page, browserN
     expect(result.y + result.height).toBeLessThanOrEqual(tray.y);
 
     await page.locator('#tray-close').click();
-    await expect(page.locator('#tray')).toBeHidden();
+    await expect(page.locator('#tray')).not.toBeInViewport();
 });
 
 for (const width of [320, 375]) test(`${width}px: copiar cabe na tela`, async ({ page, browserName }) => {
@@ -117,6 +121,7 @@ test('Tab passa por todos os controles, na ordem, com contorno e fora da bandeja
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('');
     const total = await page.evaluate(() => {
+        document.documentElement.classList.add('tray-open');
         window.controls = [...document.querySelectorAll('a[href], button, input')];
         return window.controls.length;
     });

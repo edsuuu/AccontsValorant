@@ -17,3 +17,6 @@
 - Só há tema escuro, porque as telas do app só existem num tema.
 - Fontes Syne e Red Hat Mono, licença OFL, reduzidas ao alfabeto latino. As licenças estão em `page/fonts/`.
 - Os testes de tela rodam só no GitHub Actions (`telas.yml`). A única dependência nova é o `@playwright/test`.
+- A bandeja só aparece na primeira cópia, para não cobrir a abertura no celular. Antes disso ela fica fora da tela, e não com `display: none`, para o leitor de tela já conhecer a região que anuncia a cópia.
+- No celular, a tela de cópia aparece em dois recortes do mesmo print: o aviso e o cartão da conta. Num recorte só, o nome da conta ficava de fora.
+- "Como rodar" explica o primeiro admin e as variáveis da API, porque ela não tem cadastro aberto e o README dela não avisa.
