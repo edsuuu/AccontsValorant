@@ -43,8 +43,10 @@ function* loginRequest({ payload }: LoginRequestAction) {
 
         axios.defaults.headers.Authorization = `Bearer ${response.data.token}`;
     } catch (e) {
-        yield put(actions.loginFailure({ error: 'Usuário ou senha inválidos.' }));
-        toast.error('Usuário ou senha inválidos.');
+        const error = get(e, 'response.status') === 429 ? get(e, 'response.data.errors[0]', 'Muitas tentativas de login.') : 'Usuário ou senha inválidos.';
+
+        yield put(actions.loginFailure({ error }));
+        toast.error(error);
     }
 }
 

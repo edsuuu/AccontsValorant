@@ -118,8 +118,6 @@ const AllUser: React.FC = () => {
                             <h4>Permission</h4>
                             <span>{user.permission}</span>
                         </div>
-                        <small>bug na rota de deletar ver comentario</small>
-                        {/*  verificar os index e ver qual q está apagando pois ta apagando o dado errado */}
                         <Botoes>
                             <Link className="editar" to={`/admin/user/edit/${user._id}`}>
                                 <FaEdit size={30} />

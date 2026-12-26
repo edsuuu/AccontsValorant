@@ -146,7 +146,7 @@
             </ol>
             <div class="run-more">
                 <p>O <code>cp</code> cria o arquivo <code>.env</code>, onde <code>VITE_API_URL</code> guarda o endereço da API, terminado em <code>/api</code>. O valor de exemplo é <code>http://localhost:3001/api</code>; se a sua API estiver em outro endereço, troque ali antes do último comando. A API aceita chamadas de <code>http://localhost:5173</code>, o endereço que o <code>npm run dev</code> usa.</p>
-                <p>Na pasta da API, os comandos são <code>npm install</code> e <code>npm run dev</code>. Ela usa um banco MongoDB e lê sete valores do arquivo <code>.env</code>: <code>DB_USER</code>, <code>DB_PASSWORD</code>, <code>DB_NAME</code>, <code>DB_HOST</code>, <code>TOKEN_SECRET</code>, <code>TOKEN_EXPIRATION</code> (por exemplo, <code>7d</code>) e <code>PORT</code> (<code>3001</code>, para combinar com o endereço de exemplo). Sem <code>PORT</code>, ela abre numa porta aleatória. O servidor do banco está escrito em <code>src/config/db.ts</code>, dentro da API, e também precisa ser trocado.</p>
+                <p>Na pasta da API, os comandos são <code>npm install</code> e <code>npm run dev</code>. Ela usa um banco MongoDB e lê estes valores do arquivo <code>.env</code>, criado a partir do <code>.env.example</code> dela: <code>DB_URL</code> (o endereço do banco), <code>TOKEN_SECRET</code>, <code>TOKEN_EXPIRATION</code> (por exemplo, <code>7d</code>) e <code>PORT</code> (<code>3001</code>, para combinar com o endereço de exemplo). Sem <code>PORT</code>, ela abre numa porta aleatória.</p>
                 <p>A API não tem cadastro aberto. O primeiro admin precisa ser criado direto no banco, na coleção <code>users</code>, com <code>nome</code>, <code>email</code>, <code>login</code>, <code>permission</code> igual a <code>admin</code> e a senha em hash bcrypt no campo <code>password_hash</code>. Os outros usuários são cadastrados por ele no app.</p>
                 <p>Este passo a passo saiu da leitura do código. O app não foi rodado contra a API de verdade para esta página: as imagens usam respostas simuladas.</p>
             </div>
@@ -154,7 +154,7 @@
     </main>
 
     <footer class="end">
-        <p>Algumas telas ainda estão incompletas: o painel inicial do admin e a edição do próprio perfil. Excluir usuário ainda apaga a pessoa errada. A <a href="https://github.com/edsuuu/AccontsValorant#readme">lista completa está no README</a>.</p>
+        <p>Algumas telas ainda estão incompletas: o painel inicial do admin e a edição do próprio perfil. A <a href="https://github.com/edsuuu/AccontsValorant#readme">lista completa está no README</a>.</p>
         <p>Feito por <a href="https://github.com/joaosouzaa01">João Victor</a> e <a href="https://github.com/edsuuu">edsuuu</a>.</p>
         <p>Sem vínculo com a Riot Games. Valorant é marca da Riot Games.</p>
         <p>Fontes <a href="fonts/OFL-Syne.txt">Syne</a> e <a href="fonts/OFL-RedHatMono.txt">Red Hat Mono</a>, licença OFL.</p>
