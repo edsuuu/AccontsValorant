@@ -41,8 +41,11 @@ function flyToTray(button, what) {
     const start = tag.getBoundingClientRect();
     const target = `translate(${to.left - start.left}px, ${to.top - start.top}px)`;
     const flight = tag.animate([{ transform: 'none' }, { transform: target, opacity: 1, offset: 0.85 }, { transform: target, opacity: 0 }], { duration: 320, easing });
-    flight.onfinish = () => tag.remove();
-    trayFill.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 240, delay: 180, easing, fill: 'backwards' });
+    flight.onfinish = () => {
+        tag.remove();
+        tray.classList.add('is-full');
+        trayFill.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 240, easing });
+    };
 }
 
 function confirmOnButton(button) {
@@ -61,20 +64,20 @@ function confirmOnButton(button) {
 async function copy(button) {
     const { copy: value, what } = button.dataset;
     root.classList.add('tray-open');
+    tray.classList.remove('is-full');
 
     try {
         await navigator.clipboard.writeText(value);
     } catch {
-        tray.classList.remove('is-full');
         trayValue.textContent = 'o navegador não deixou copiar';
         return;
     }
 
     lastCopied = value;
-    tray.classList.add('is-full');
     trayValue.textContent = what;
     confirmOnButton(button);
-    if (!reducedMotion.matches) flyToTray(button, what);
+    if (reducedMotion.matches) tray.classList.add('is-full');
+    else flyToTray(button, what);
 }
 
 function checkPaste() {

@@ -65,7 +65,7 @@ h3 {
 
 h1 {
     font-size: clamp(2.125rem, 5.6vw, 6.5rem);
-    line-height: 0.98;
+    line-height: 0.95;
     letter-spacing: -0.02em;
 }
 
@@ -202,8 +202,8 @@ section,
 
 .hero {
     display: grid;
-    gap: 1.75rem;
-    padding-top: clamp(1.25rem, 2.5vw, 2.5rem);
+    gap: 1.25rem;
+    padding-top: 1rem;
 }
 
 .overline {
@@ -270,8 +270,9 @@ section,
 }
 
 .accounts h3 {
-    font-size: clamp(2.5rem, 11vw, 11rem);
-    line-height: 0.95;
+    /* 8.3: largura de Tucano77, o apelido mais longo, em relação ao corpo da letra */
+    font-size: calc((100vw - 2 * var(--gutter)) / 8.3);
+    line-height: 1;
     letter-spacing: -0.03em;
 }
 
@@ -279,6 +280,10 @@ section,
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.75rem;
+}
+
+.actions button {
+    padding-inline: 0.5rem;
 }
 
 .accounts li:has(:focus-visible) {
@@ -423,8 +428,8 @@ section,
     flex: 1;
     min-width: 0;
     padding-block: 0.5rem;
-    overflow-x: auto;
-    font-size: clamp(0.9375rem, 1.3vw, 1.125rem);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .commands button {
@@ -500,8 +505,9 @@ html:not(.tray-open) .tray {
     z-index: 3;
     padding: 0.5rem 0.875rem;
     border-radius: 6px;
-    background: var(--mark);
-    color: var(--on-mark);
+    border: 1px solid var(--mark);
+    background: var(--on-mark);
+    color: var(--mark);
     font: 500 0.9375rem/1.2 var(--mono);
     white-space: nowrap;
     pointer-events: none;
@@ -522,8 +528,14 @@ html:not(.tray-open) .tray {
         object-position: 12% 100%;
     }
 
-    .shot-loading {
+    .hero-shot .shot-loading {
         object-position: center;
+    }
+
+    .check img {
+        aspect-ratio: 1.2;
+        object-fit: cover;
+        object-position: right;
     }
 }
 
@@ -531,6 +543,10 @@ html:not(.tray-open) .tray {
     .accounts li {
         grid-template-columns: 1fr auto;
         padding-block: 1rem;
+    }
+
+    .accounts h3 {
+        font-size: min((100vw - 2 * var(--gutter) - 12rem) / 8.3, 13rem);
     }
 
     .actions {
@@ -552,23 +568,8 @@ html:not(.tray-open) .tray {
         border-radius: 6px 0 0 6px;
     }
 
-    .note {
+    .paste {
         align-self: end;
-    }
-
-    .run {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-        column-gap: clamp(2rem, 5vw, 5rem);
-    }
-
-    .run h2,
-    .run-text {
-        grid-column: 1;
-    }
-
-    .commands {
-        grid-area: 1 / 2 / 3 / 3;
-        align-self: start;
     }
 
     .run-more {
@@ -609,10 +610,25 @@ html:not(.tray-open) .tray {
         align-items: end;
     }
 
+    .run {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        column-gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    .run h2,
+    .run-text {
+        grid-column: 1;
+    }
+
+    .commands {
+        grid-area: 1 / 2 / 3 / 3;
+        align-self: start;
+    }
+
     .js .steps {
         grid-template-columns: minmax(0, 1fr) 64vw;
         gap: 0 clamp(2rem, 4vw, 4rem);
-        margin-top: 0;
+        margin-top: 2.5rem;
     }
 
     .js .step {

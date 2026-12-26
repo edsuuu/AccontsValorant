@@ -74,6 +74,20 @@ test('copiar muda o botão, a bandeja e a conferência', async ({ page, browserN
     await expect(page.locator('#tray')).toBeHidden();
 });
 
+test('no celular, copiar cabe na tela', async ({ page, browserName }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('');
+    const button = page.locator('[data-copy="senha-de-exemplo-2"]');
+    await button.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await button.click();
+    await expect(page.locator('#tray')).toHaveClass(/is-full/);
+    await expect(page.locator('#tray')).toContainText('senha de Tucano77');
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: `shots/page/${browserName}-375-copiado.png` });
+    expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    expect(await page.locator('#tray p').evaluate((element) => element.scrollHeight <= element.parentElement.clientHeight)).toBe(true);
+});
+
 test('cópia recusada pelo navegador é avisada', async ({ page }) => {
     await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('recusado')) } }));
     await page.goto('');
@@ -82,7 +96,7 @@ test('cópia recusada pelo navegador é avisada', async ({ page }) => {
     await expect(page.locator('[data-copy="npm install"]')).toContainText('copiar');
 });
 
-test('Tab passa por todos os controles, na ordem, com contorno e fora da bandeja', async ({ page }) => {
+test('Tab passa por todos os controles, na ordem, com contorno e fora da bandeja', async ({ page, browserName }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('');
     const total = await page.evaluate(() => {
@@ -107,6 +121,7 @@ test('Tab passa por todos os controles, na ordem, com contorno e fora da bandeja
 
     await page.locator('[data-copy="pipoca.ficticia"]').focus();
     await page.waitForTimeout(800);
+    await page.screenshot({ path: `shots/page/${browserName}-foco.png` });
     const [control, tray] = await Promise.all([page.locator('[data-copy="pipoca.ficticia"]').boundingBox(), page.locator('#tray').boundingBox()]);
     expect(control.y + control.height).toBeLessThanOrEqual(tray.y);
 });
