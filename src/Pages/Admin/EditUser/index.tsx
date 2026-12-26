@@ -1,4 +1,4 @@
-import React, { useEffect, useState, FormEvent } from 'react';
+import React, { useEffect, useRef, useState, FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { isEmail, isMongoId } from 'validator';
@@ -19,10 +19,14 @@ const EditUser: React.FC = () => {
     const [email, setEmail] = useState<string>('');
     const [login, setLogin] = useState<string>('');
     const [permission, setPermission] = useState<string>('');
+    const screen = useRef(new AbortController());
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
 
     useEffect(() => {
+        const controller = new AbortController();
+        screen.current = controller;
+
         async function getUser() {
             if (!isMongoId(id)) {
                 setStatus('notFound');
@@ -31,7 +35,9 @@ const EditUser: React.FC = () => {
 
             setStatus('loading');
             try {
-                const { data } = await API_URL.get(`/admin/user/${id}`);
+                const { data } = await API_URL.get(`/admin/user/${id}`, { signal: controller.signal });
+                if (controller.signal.aborted) return;
+
                 if (!data) {
                     setStatus('notFound');
                     return;
@@ -43,6 +49,8 @@ const EditUser: React.FC = () => {
                 setPermission(data.permission);
                 setStatus('ready');
             } catch (err) {
+                if (controller.signal.aborted) return;
+
                 setStatus('error');
 
                 if (get(err, 'response.status') === 401) {
@@ -53,6 +61,8 @@ const EditUser: React.FC = () => {
         }
 
         getUser();
+
+        return () => controller.abort();
     }, [id, dispatch]);
 
     async function handleSubmit(e: FormEvent) {
@@ -79,20 +89,22 @@ const EditUser: React.FC = () => {
 
         if (formErrors) return;
 
+        const { signal } = screen.current;
+
         setStatus('saving');
         try {
             await API_URL.put(`/admin/user/edit/${id}`, user);
             toast.success('Usuário atualizado com sucesso');
-            navigate('/admin/users');
+            if (!signal.aborted) navigate('/admin/users');
         } catch (err) {
             const responseStatus = get(err, 'response.status');
 
+            if (!signal.aborted) setStatus(responseStatus === 404 ? 'notFound' : 'ready');
+
             if (responseStatus === 404) {
-                setStatus('notFound');
+                toast.error('Usuário não encontrado');
                 return;
             }
-
-            setStatus('ready');
 
             if (responseStatus === 401) {
                 toast.error('Você precisa fazer login');
