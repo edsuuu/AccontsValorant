@@ -1,18 +1,21 @@
 ### Features do front que falta
 
-- Painel Admin
-- Admin - Cadastro de conta
-- Admin - Edicao de usuario
-- Admin - deletar Usuario
-- User normal - atualizar conta
-- Deletar Conta
-- Pagina de perfil
+- Painel Admin: a página inicial (`/admin`) só tem texto de exemplo
+- Admin - Edição de usuário: a tela (`/admin/user/edit/:id`) é provisória
+- Admin - Deletar usuário: o botão existe, mas apaga o usuário errado
+- Editar perfil: o campo de login aparece, mas a alteração não é enviada
+- Login: o link "Esqueceu a senha?" não leva a lugar nenhum
 
 ## Backend Repository
 
 [Backend Repository](https://github.com/edsuuu/api_contas_valorant)
 
-# Donwload repository 
+# Download repository
 ```bash
-git clone https://github.com/joaosouzaa01/AccontsValorant.git
+git clone https://github.com/edsuuu/AccontsValorant.git
 ```
+
+## Autores
+
+- [João Victor](https://github.com/joaosouzaa01)
+- [edsuuu](https://github.com/edsuuu)
