@@ -20,3 +20,8 @@
 - A bandeja só aparece na primeira cópia, para não cobrir a abertura no celular. Antes disso ela fica fora da tela, e não com `display: none`, para o leitor de tela já conhecer a região que anuncia a cópia.
 - No celular, a tela de cópia aparece em dois recortes do mesmo print: o aviso e o cartão da conta. Num recorte só, o nome da conta ficava de fora.
 - "Como rodar" explica o primeiro admin e as variáveis da API, porque ela não tem cadastro aberto e o README dela não avisa.
+
+## Endereço da API
+
+- O endereço é configurável por `VITE_API_URL`. Em desenvolvimento, o padrão é `http://localhost:3001/api`; a porta 3000 ficou livre porque a API já a reserva para um front.
+- O `npm run build` não tem padrão: sem a variável, ele para com um aviso. A verificação fica no `vite.config.ts`.

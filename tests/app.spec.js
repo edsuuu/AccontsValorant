@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const API = 'https://deploy-fronts.ddns.net/api';
+const API = process.env.VITE_API_URL;
 const USER_ID = '65f000000000000000000001';
 const nicknames = ['Neblina', 'Tucano77', 'Jabuti', 'Pipoca', 'Faisca', 'Graxa'];
 const accounts = nicknames.map((nickname, index) => ({

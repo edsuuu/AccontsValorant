@@ -1,7 +1,7 @@
 import axios, { AxiosInstance } from 'axios';
 
 const API_URL: AxiosInstance = axios.create({
-    baseURL: 'https://deploy-fronts.ddns.net/api',
+    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3001/api',
 });
 
 export default API_URL;
