@@ -93,6 +93,7 @@ test('copiar muda o botão, a bandeja e a conferência', async ({ page, browserN
     expect(result.y + result.height).toBeLessThanOrEqual(tray.y);
 
     await page.locator('#tray-close').click();
+    await expect(page.locator('[data-copy]:focus')).toHaveCount(1);
     await expect(page.locator('#tray')).not.toBeInViewport();
 });
 

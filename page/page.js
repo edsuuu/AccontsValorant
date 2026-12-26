@@ -8,6 +8,7 @@ const pasteResult = document.querySelector('#paste-result');
 const easing = 'cubic-bezier(.2, 0, 0, 1)';
 const resetTimers = new WeakMap();
 let lastCopied = null;
+let lastButton = null;
 
 function riseTitle() {
     const title = document.querySelector('h1');
@@ -64,6 +65,7 @@ function confirmOnButton(button) {
 
 async function copy(button) {
     const { copy: value, what } = button.dataset;
+    lastButton = button;
     root.classList.add('tray-open');
     tray.classList.remove('is-full');
 
@@ -106,7 +108,10 @@ function followSteps() {
 }
 
 for (const button of document.querySelectorAll('[data-copy]')) button.addEventListener('click', () => copy(button));
-document.querySelector('#tray-close').addEventListener('click', () => root.classList.remove('tray-open'));
+document.querySelector('#tray-close').addEventListener('click', () => {
+    lastButton?.focus({ preventScroll: true });
+    root.classList.remove('tray-open');
+});
 paste.addEventListener('input', checkPaste);
 
 followSteps();
