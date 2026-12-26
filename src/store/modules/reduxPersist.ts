@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import storage from 'redux-persist/lib/storage';
-import { persistReducer, PersistConfig } from 'redux-persist';
+import { createTransform, persistReducer, PersistConfig } from 'redux-persist';
 import { Reducer } from 'redux';
+import { omit } from 'lodash';
 
 interface AuthState {
     isLoggedIn: boolean;
@@ -27,10 +28,13 @@ type PersistedState = {
     };
 } & RootState;
 
+const removePassword = (auth: AuthState) => omit(auth, 'user.password') as AuthState;
+
 const persistConfig: PersistConfig<RootState> = {
     key: 'token-api-valorant',
     storage,
     whitelist: ['auth'],
+    transforms: [createTransform(removePassword, removePassword)],
 };
 
 const createPersistedReducer = (reducers: Reducer<RootState>): Reducer<PersistedState> => {

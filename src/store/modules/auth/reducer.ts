@@ -62,10 +62,12 @@ export default function authReducer(state = initialState, action: AnyAction): Au
         }
 
         case types.PROFILE_UPDATE_REQUEST: {
+            const { nome, login, email } = action.payload;
+
             return {
                 ...state,
                 isLoading: true,
-                user: action.payload,
+                user: { ...state.user, nome, login, email },
             };
         }
 
