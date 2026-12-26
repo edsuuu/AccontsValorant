@@ -1,0 +1,39 @@
+name: telas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Fotografar o app
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          curl --retry 20 --retry-delay 1 --retry-all-errors -sf -o /dev/null http://localhost:4173
+          npx playwright test --project=app
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: prints
+          path: |
+            shots/app
+            test-results
