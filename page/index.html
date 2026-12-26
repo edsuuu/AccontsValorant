@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AccontsValorant: as contas do grupo prontas para copiar</title>
+    <meta name="description" content="Painel em React e TypeScript para um grupo de amigos guardar as contas de Valorant e copiar login e senha. Precisa de uma API própria.">
+    <meta name="theme-color" content="#0b0e12">
+    <meta property="og:title" content="AccontsValorant">
+    <meta property="og:description" content="As contas de Valorant do grupo, com login e senha prontos para copiar.">
+    <meta property="og:image" content="https://edsuuu.github.io/AccontsValorant/media/contas.png">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/syne-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="page.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <header class="top">
+        <p class="top-name">AccontsValorant</p>
+        <nav aria-label="Principal">
+            <a href="#faz">O que faz</a>
+            <a href="#rodar">Como rodar</a>
+            <a href="https://github.com/edsuuu/AccontsValorant">GitHub</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="overline">React + TypeScript · precisa de uma API própria</p>
+            <h1>As contas de Valorant do grupo, com login e senha prontos para copiar</h1>
+            <div class="hero-text">
+                <p>Um painel para um grupo de amigos guardar as contas do jogo num lugar só. Cada conta vira um cartão com dois botões: um copia o login, o outro copia a senha. Na lista aparece só o apelido.</p>
+                <p class="links">
+                    <a class="button is-main" href="https://github.com/edsuuu/AccontsValorant">Ver o código</a>
+                    <a class="button" href="#rodar">Como rodar</a>
+                </p>
+            </div>
+            <figure class="hero-shot">
+                <div class="shot-stack">
+                    <img src="media/contas.png" width="2240" height="1400" fetchpriority="high" alt="Tela de contas do app: busca por nickname e cartões de Neblina, Tucano77 e Jabuti, cada um com um botão para copiar o login e outro para a senha.">
+                    <img class="shot-loading" src="media/contas-carregando.png" width="2240" height="1400" alt="A mesma tela enquanto a lista chega, com o aviso Carregando.">
+                </div>
+                <figcaption>A API deste projeto não está no ar. As imagens saíram do app compilado, com a API simulada no teste e contas fictícias. A fonte e as imagens de terceiros que o app carrega foram bloqueadas na captura.</figcaption>
+            </figure>
+        </section>
+
+        <section class="demo" id="faz">
+            <div class="intro">
+                <h2>Um clique copia, sem mostrar a senha</h2>
+                <p>Experimente com estas contas fictícias. O botão manda o valor para a área de transferência e confirma por dois segundos, como no app.</p>
+                <noscript><p>Os botões desta demonstração precisam de JavaScript.</p></noscript>
+            </div>
+
+            <ul class="accounts">
+                <li>
+                    <h3>Neblina</h3>
+                    <div class="actions">
+                        <button type="button" data-copy="neblina.ficticia" data-what="login de Neblina"><span>copiar login</span><span class="hidden"> de Neblina</span></button>
+                        <button type="button" data-copy="senha-de-exemplo-1" data-what="senha de Neblina"><span>copiar senha</span><span class="hidden"> de Neblina</span></button>
+                    </div>
+                </li>
+                <li>
+                    <h3>Tucano77</h3>
+                    <div class="actions">
+                        <button type="button" data-copy="tucano77.ficticia" data-what="login de Tucano77"><span>copiar login</span><span class="hidden"> de Tucano77</span></button>
+                        <button type="button" data-copy="senha-de-exemplo-2" data-what="senha de Tucano77"><span>copiar senha</span><span class="hidden"> de Tucano77</span></button>
+                    </div>
+                </li>
+                <li>
+                    <h3>Jabuti</h3>
+                    <div class="actions">
+                        <button type="button" data-copy="jabuti.ficticia" data-what="login de Jabuti"><span>copiar login</span><span class="hidden"> de Jabuti</span></button>
+                        <button type="button" data-copy="senha-de-exemplo-3" data-what="senha de Jabuti"><span>copiar senha</span><span class="hidden"> de Jabuti</span></button>
+                    </div>
+                </li>
+                <li>
+                    <h3>Pipoca</h3>
+                    <div class="actions">
+                        <button type="button" data-copy="pipoca.ficticia" data-what="login de Pipoca"><span>copiar login</span><span class="hidden"> de Pipoca</span></button>
+                        <button type="button" data-copy="senha-de-exemplo-4" data-what="senha de Pipoca"><span>copiar senha</span><span class="hidden"> de Pipoca</span></button>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="check">
+                <div class="paste needs-js">
+                    <label for="paste">Cole aqui para conferir</label>
+                    <input id="paste" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="paste-hint paste-result">
+                    <p id="paste-hint">Ctrl+V, ou toque e segure</p>
+                    <p id="paste-result" role="status"></p>
+                </div>
+                <figure>
+                    <img src="media/contas-copiado.png" width="2240" height="1400" loading="lazy" alt="No app, o botão do login de Neblina virou confirmação e o aviso diz: Login foi Copiado para a área de transferência.">
+                    <figcaption>No app: o ícone vira confirmação e o aviso aparece no canto.</figcaption>
+                </figure>
+                <p class="note">Demonstração da página. O app faz o mesmo com as contas guardadas na sua API.</p>
+            </div>
+        </section>
+
+        <section class="rest">
+            <h2>O que mais ele faz</h2>
+            <div class="steps">
+                <article class="step is-on">
+                    <div class="step-text">
+                        <h3>Entrar</h3>
+                        <p>Cada pessoa do grupo tem o próprio usuário. As telas de contas só abrem depois do login.</p>
+                    </div>
+                    <img src="media/login.png" width="2240" height="1400" loading="lazy" alt="Tela de login do app, com os campos de login e senha e o botão Entrar.">
+                </article>
+                <article class="step">
+                    <div class="step-text">
+                        <h3>Procurar</h3>
+                        <p>A busca filtra pelo apelido enquanto você digita.</p>
+                    </div>
+                    <img src="media/contas-busca.png" width="2240" height="1400" loading="lazy" alt="Busca com as letras tu digitadas: só o cartão de Tucano77 continua na lista.">
+                </article>
+                <article class="step">
+                    <div class="step-text">
+                        <h3>Cadastrar e editar</h3>
+                        <p>Três campos: apelido, login e senha da conta.</p>
+                    </div>
+                    <img src="media/conta-nova.png" width="2240" height="1400" loading="lazy" alt="Formulário Nova Conta preenchido com apelido, login e senha fictícios.">
+                </article>
+                <article class="step">
+                    <div class="step-text">
+                        <h3>Administrar</h3>
+                        <p>Quem é admin cadastra pessoas e edita nome, e-mail, login e permissão de cada uma.</p>
+                    </div>
+                    <img src="media/admin-editar-usuario.png" width="2240" height="1400" loading="lazy" alt="Tela Editar usuário, com nome, e-mail, login e permissão de uma pessoa fictícia.">
+                </article>
+            </div>
+        </section>
+
+        <section class="run" id="rodar">
+            <h2>Como rodar</h2>
+            <div class="run-text">
+                <p>O app é só a interface. As contas e os usuários ficam numa API própria, em Node.js com MongoDB, que está em outro repositório e hoje não está publicada. Sem ela, o app abre, mas ninguém entra.</p>
+                <p><a href="https://github.com/edsuuu/api_contas_valorant">Repositório da API</a></p>
+            </div>
+            <ol class="commands">
+                <li><pre>git clone https://github.com/edsuuu/AccontsValorant.git</pre><button type="button" data-copy="git clone https://github.com/edsuuu/AccontsValorant.git" data-what="comando git clone"><span>copiar</span><span class="hidden"> git clone</span></button></li>
+                <li><pre>cd AccontsValorant</pre><button type="button" data-copy="cd AccontsValorant" data-what="comando cd"><span>copiar</span><span class="hidden"> cd</span></button></li>
+                <li><pre>npm install</pre><button type="button" data-copy="npm install" data-what="comando npm install"><span>copiar</span><span class="hidden"> npm install</span></button></li>
+                <li><pre>npm run dev</pre><button type="button" data-copy="npm run dev" data-what="comando npm run dev"><span>copiar</span><span class="hidden"> npm run dev</span></button></li>
+            </ol>
+            <div class="run-more">
+                <p>Antes do último comando, troque o endereço da API em <code>src/services/axios.ts</code> pelo da sua. A API aceita chamadas de <code>http://localhost:5173</code>, o endereço que o <code>npm run dev</code> usa.</p>
+                <p>Ela pede um banco MongoDB e um arquivo <code>.env</code> com os dados do banco e do token. O servidor do banco está escrito em <code>src/config/db.ts</code>, dentro da API, e também precisa ser trocado.</p>
+                <p>O app não foi rodado contra a API de verdade para esta página: as imagens usam respostas simuladas.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="end">
+        <p>Algumas telas ainda estão incompletas: o painel inicial do admin, a edição do próprio perfil e a exclusão de usuário. A <a href="https://github.com/edsuuu/AccontsValorant#readme">lista completa está no README</a>.</p>
+        <p>Feito por <a href="https://github.com/joaosouzaa01">João Victor</a> e <a href="https://github.com/edsuuu">edsuuu</a>.</p>
+        <p>Sem vínculo com a Riot Games. Valorant é marca da Riot Games.</p>
+        <p>Fontes <a href="fonts/OFL-Syne.txt">Syne</a> e <a href="fonts/OFL-RedHatMono.txt">Red Hat Mono</a>, licença OFL.</p>
+    </footer>
+
+    <div class="tray needs-js" id="tray">
+        <span class="tray-fill"></span>
+        <p role="status" aria-live="polite">Área de transferência: <span id="tray-value">nada copiado ainda</span></p>
+        <button type="button" id="tray-close">fechar<span class="hidden"> aviso da área de transferência</span></button>
+    </div>
+    <script src="page.js"></script>
+</body>
+</html>
