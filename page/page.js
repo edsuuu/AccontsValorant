@@ -93,7 +93,7 @@ function checkPaste() {
     else if (lastCopied === null) pasteResult.textContent = 'Nada foi copiado aqui ainda. Use um dos botões da lista.';
     else pasteResult.textContent = 'Não é o último valor copiado nesta página.';
 
-    pasteResult.scrollIntoView({ block: 'nearest' });
+    pasteResult.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 }
 
 function followSteps() {
