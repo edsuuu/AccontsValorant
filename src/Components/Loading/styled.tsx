@@ -10,7 +10,7 @@ export const Container = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 3rem;
+    font-size: clamp(1.5rem, 10vw, 3rem);
     color: #fff;
     font-weight: bold;
     font-family: 'ValorantFont', sans-serif;
