@@ -8,3 +8,15 @@
 ## Senha fora do navegador
 
 - O `redux-persist` tira a senha ao gravar e ao carregar. Assim, a senha guardada por versões antigas é descartada na primeira abertura.
+
+## Página do projeto
+
+- A página fica em `page/`, sem build, e gira em torno do gesto do app: copiar sem mostrar. Os botões copiam de verdade e a faixa do rodapé diz o que foi copiado.
+- Os prints saem do app compilado, com a API simulada no teste (`tests/app.spec.js`) e contas fictícias. A fonte e as imagens de terceiros são bloqueadas na captura; a Home e a lista de usuários ficam de fora.
+- Os prints usam janela de 1120x700 em escala 2, para o texto continuar legível quando a imagem diminui na página.
+- Só há tema escuro, porque as telas do app só existem num tema.
+- Fontes Syne e Red Hat Mono, licença OFL, reduzidas ao alfabeto latino. As licenças estão em `page/fonts/`.
+- Os testes de tela rodam só no GitHub Actions (`telas.yml`). A única dependência nova é o `@playwright/test`.
+- A bandeja só aparece na primeira cópia, para não cobrir a abertura no celular. Antes disso ela fica fora da tela, e não com `display: none`, para o leitor de tela já conhecer a região que anuncia a cópia.
+- No celular, a tela de cópia aparece em dois recortes do mesmo print: o aviso e o cartão da conta. Num recorte só, o nome da conta ficava de fora.
+- "Como rodar" explica o primeiro admin e as variáveis da API, porque ela não tem cadastro aberto e o README dela não avisa.

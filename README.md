@@ -1,3 +1,5 @@
+Página do projeto: https://edsuuu.github.io/AccontsValorant/
+
 ### Features do front que falta
 
 - Painel Admin: a página inicial (`/admin`) só tem texto de exemplo

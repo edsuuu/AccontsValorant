@@ -1,0 +1,63 @@
+name: telas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Fotografar o app
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          curl --retry 20 --retry-delay 1 --retry-all-errors -sf -o /dev/null http://localhost:4173
+          npx playwright test --project=app
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: prints
+          path: |
+            shots/app
+            test-results
+
+  pagina:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npx playwright install --with-deps
+      - name: Testar a página no subcaminho do GitHub Pages
+        run: |
+          mkdir -p "$RUNNER_TEMP/www" && ln -s "$PWD/page" "$RUNNER_TEMP/www/AccontsValorant"
+          python3 -m http.server 4174 -d "$RUNNER_TEMP/www" 2>/dev/null &
+          curl --retry 20 --retry-delay 1 --retry-all-errors -sf -o /dev/null http://localhost:4174/AccontsValorant/
+          npx playwright test --project=chromium --project=firefox --project=webkit
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: fotos
+          path: |
+            shots/page
+            test-results
