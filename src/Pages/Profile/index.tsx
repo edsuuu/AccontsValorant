@@ -6,8 +6,6 @@ import { Container, Informacoes } from './styled';
 const Profile: React.FC = () => {
     const user = useSelector((state: RootState) => state.auth.user);
 
-    console.log(user);
-
     return (
         <Container>
             <h1>Seu perfil</h1>

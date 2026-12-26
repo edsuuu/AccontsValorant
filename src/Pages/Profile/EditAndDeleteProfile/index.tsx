@@ -28,9 +28,6 @@ const EditAndDeleteProfile: React.FC = () => {
     const [dialogOpen, setDialogOpen] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState<boolean>(false);
 
-    const usertst = useSelector((state: RootState) => state.auth);
-    console.log(usertst);
-
     useEffect(() => {
         if (!id) {
             dispatch(actions.loginFailure({ error: 'Você não está logado' }));
@@ -74,9 +71,6 @@ const EditAndDeleteProfile: React.FC = () => {
 
         if (formErrors) return;
 
-        const payload = { nome, email, password };
-
-        console.log(payload);
         dispatch(actions.updateRequest({ id, nome, login, email, password }));
     }
 
