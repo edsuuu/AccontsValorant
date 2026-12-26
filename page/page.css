@@ -468,6 +468,7 @@ section,
 }
 
 html:not(.tray-open) .tray {
+    opacity: 0;
     transform: translateY(100%);
 }
 

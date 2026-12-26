@@ -68,6 +68,7 @@ test('copiar muda o botão, a bandeja e a conferência', async ({ page, browserN
     await page.goto('');
     const button = page.locator('[data-copy="neblina.ficticia"]');
     await expect(page.locator('#tray')).not.toBeInViewport();
+    await expect(page.locator('#tray')).toHaveCSS('opacity', '0');
     await expect(page.locator('#tray-close')).toBeHidden();
     await page.locator('.accounts').evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await button.click();
